@@ -1,18 +1,20 @@
 // Adulthood Reviewed in One Sentence — make.fun program/v1 entry (Node 22).
-// Tournament winner (blind pairwise 5-0): the good bin bags review; extra-mile variant shipped after H2H win (review sting added).
+// Tournament winner (blind pairwise 5-0): the good bin bags review; revised after kit RULES for store-review voice (criterion 4: would-not-recommend energy).
 // Writes the line to $MAKEFUN_OUTPUT_DIR/entry.txt (fallback /output).
 
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "Adulthood is buying the good bin bags, feeling proud, and realising this is the peak now.";
+  "Adulthood: bought the good bin bags, felt proud, realised this is the peak — would not recommend.";
 
 function checkGate(text: string): void {
   if (text.trim().length === 0) throw new Error("gate: empty entry");
   if (text.includes("\n") || text.includes("\r")) throw new Error("gate: must be one line");
   const chars = [...text].length;
-  if (chars < 1 || chars > 140) throw new Error(`gate: ${chars} chars, need 1-140`);
+  if (chars < 1 || chars > 160) throw new Error(`gate: ${chars} chars, need 1-160`);
+  const words = text.trim().split(/\s+/).length;
+  if (words > 25) throw new Error(`brief: ${words} words, max 25`);
   const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0).length;
   if (sentences !== 1) throw new Error(`brief: ${sentences} sentences, need exactly 1`);
 }
